@@ -1,8 +1,20 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { useMutation } from '@tanstack/vue-query'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
+
+interface LoginPayload {
+  email: string
+  password: string
+}
+
+interface ApiErrorResponse {
+  message?: string
+}
+
+const emit = defineEmits<{ 'switch-to-register': [] }>()
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -10,89 +22,125 @@ const router = useRouter()
 const email = ref('')
 const password = ref('')
 const errorMessage = ref('')
-const loading = ref(false)
 const showPassword = ref(false)
 
+const loginMutation = useMutation({
+  mutationFn: ({ email: loginEmail, password: loginPassword }: LoginPayload) =>
+    authStore.login(loginEmail, loginPassword),
+})
+
+const isPending = computed(() => loginMutation.isPending.value)
+
 const handleLogin = async () => {
+  errorMessage.value = ''
+
   if (!email.value || !password.value) {
     errorMessage.value = 'Por favor, preencha todos os campos.'
     return
   }
 
-  loading.value = true
-  errorMessage.value = ''
-
   try {
-    await authStore.login(email.value, password.value)
+    await loginMutation.mutateAsync({ email: email.value, password: password.value })
     router.push({ name: 'Dashboard' })
   } catch (error: unknown) {
-    if (axios.isAxiosError(error)) {
+    if (axios.isAxiosError<ApiErrorResponse>(error)) {
       errorMessage.value = error.response?.data?.message || 'E-mail ou senha inválidos.'
     } else {
       errorMessage.value = 'Erro ao fazer login. Verifique suas credenciais.'
     }
-  } finally {
-    loading.value = false
   }
 }
 </script>
 
 <template>
-  <form @submit.prevent="handleLogin" class="space-y-5">
-    <div v-if="errorMessage" class="p-3 bg-danger/10 border border-danger/20 rounded-lg flex items-center gap-2">
-      <i class="pi pi-exclamation-triangle text-danger text-sm shrink-0"></i>
-      <p class="text-xs text-danger font-medium">{{ errorMessage }}</p>
-    </div>
+  <div>
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight text-foreground">Entrar no Taskfy</h1>
+      <p class="mt-2 text-base text-muted">Use suas credenciais para acessar sua conta.</p>
+    </header>
 
-    <div>
-      <label class="block text-sm font-medium text-foreground mb-1.5">E-mail</label>
-      <div class="relative">
-        <i class="pi pi-envelope absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
-        <input
-          v-model="email"
-          type="email"
-          placeholder="seu@email.com"
-          class="w-full pl-9 pr-3 py-2.5 border border-border rounded-lg bg-background text-sm text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
-        />
+    <form class="space-y-5" novalidate @submit.prevent="handleLogin">
+      <div
+        v-if="errorMessage"
+        class="flex items-start gap-2 rounded-lg border border-danger/20 bg-danger/10 p-3"
+        role="alert"
+        aria-live="polite"
+      >
+        <i class="pi pi-exclamation-triangle mt-0.5 shrink-0 text-base text-danger"></i>
+        <p class="text-sm font-medium leading-relaxed text-danger">{{ errorMessage }}</p>
       </div>
-    </div>
 
-    <div>
-      <label class="block text-sm font-medium text-foreground mb-1.5">Senha</label>
-      <div class="relative">
-        <i class="pi pi-lock absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
-        <input
-          v-model="password"
-          :type="showPassword ? 'text' : 'password'"
-          placeholder="sua senha"
-          class="w-full pl-9 pr-10 py-2.5 border border-border rounded-lg bg-background text-sm text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
-        />
-        <button
-          type="button"
-          @click="showPassword = !showPassword"
-          class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-colors"
-          tabindex="-1"
-        >
-          <i :class="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" class="text-sm"></i>
-        </button>
+      <div>
+        <label for="login-email" class="mb-1.5 block text-base font-medium text-foreground">
+          E-mail
+        </label>
+        <div class="relative">
+          <i class="pi pi-envelope absolute left-3 top-1/2 -translate-y-1/2 text-base text-muted"></i>
+          <input
+            id="login-email"
+            v-model="email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+            placeholder="seu@email.com"
+            class="w-full rounded-lg border border-border bg-background py-2.5 pl-9 pr-3 text-base text-foreground transition-all placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
+          />
+        </div>
       </div>
-    </div>
 
-    <div class="flex items-center justify-between">
-      <label class="flex items-center gap-2 cursor-pointer">
-        <input type="checkbox" class="w-4 h-4 rounded border-border bg-background text-primary focus:ring-primary/40" />
-        <span class="text-xs text-muted">Lembrar-me</span>
-      </label>
-      <a href="#" class="text-xs text-primary hover:underline font-medium">Esqueceu a senha?</a>
-    </div>
+      <div>
+        <label for="login-password" class="mb-1.5 block text-base font-medium text-foreground">
+          Senha
+        </label>
+        <div class="relative">
+          <i class="pi pi-lock absolute left-3 top-1/2 -translate-y-1/2 text-base text-muted"></i>
+          <input
+            id="login-password"
+            v-model="password"
+            :type="showPassword ? 'text' : 'password'"
+            name="password"
+            autocomplete="current-password"
+            required
+            placeholder="Sua senha"
+            class="w-full rounded-lg border border-border bg-background py-2.5 pl-9 pr-10 text-base text-foreground transition-all placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
+          />
+          <button
+            type="button"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-foreground"
+            :aria-label="showPassword ? 'Ocultar senha' : 'Mostrar senha'"
+            :aria-pressed="showPassword"
+            @click="showPassword = !showPassword"
+          >
+            <i :class="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" class="text-base"></i>
+          </button>
+        </div>
+        <div class="mt-2 text-right">
+          <a href="#" class="text-sm font-medium text-primary hover:underline">
+            Esqueci minha senha
+          </a>
+        </div>
+      </div>
 
-    <button
-      type="submit"
-      :disabled="loading"
-      class="w-full py-2.5 px-4 bg-primary hover:bg-primary/90 text-white font-semibold text-sm rounded-lg transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-    >
-      <i v-if="loading" class="pi pi-spinner animate-spin"></i>
-      <span>{{ loading ? 'Entrando...' : 'Entrar' }}</span>
-    </button>
-  </form>
+      <button
+        type="submit"
+        :disabled="isPending"
+        class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-base font-semibold text-white shadow-sm transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <i v-if="isPending" class="pi pi-spinner animate-spin"></i>
+        <span>{{ isPending ? 'Entrando...' : 'Entrar' }}</span>
+      </button>
+    </form>
+
+    <p class="mt-8 text-center text-base text-muted">
+      Não tem uma conta?
+      <button
+        type="button"
+        class="font-semibold text-primary hover:underline"
+        @click="emit('switch-to-register')"
+      >
+        Cadastre-se
+      </button>
+    </p>
+  </div>
 </template>

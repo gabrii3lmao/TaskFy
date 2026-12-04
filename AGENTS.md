@@ -4,6 +4,13 @@
 
 Two independent packages (`backend/`, `frontend/`), each with own `package.json`, configs, and `node_modules`. No workspace protocol.
 
+## Feature documentation (`features/`)
+
+- Every implemented feature/change must be documented in `features/` at the repository root.
+- File naming: `feat_<timestamp>.md`, where `<timestamp>` is `YYYYMMDD_HHMMSS` (e.g. `feat_20261204_142744.md`).
+- Each document must include: context, files changed, implementation details/decisions, verification steps, and recommendations/next steps.
+- Read the relevant feature docs before changing an area to understand previous decisions.
+
 ## Backend (`backend/`)
 
 - **Run**: `npm run dev` (tsx watch), `npm test` (vitest), `npm run build` (tsc). Also `test:ui` / `test:coverage`.

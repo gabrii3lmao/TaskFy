@@ -52,7 +52,12 @@ const navLinks = [
         class="lg:p-6 border-b border-border flex items-center justify-between bg-gradient-to-r from-primary/5 to-transparent"
       >
         <div class="flex items-center gap-3">
-          <img src="/taskfy-logo.svg" alt="TaskFy" class="h-20 w-auto" />
+          <img
+            src="/taskfy_azul.svg"
+            alt="TaskFy"
+            class="h-14 w-14 shrink-0 select-none"
+            draggable="false"
+          />
           <div>
             <h1 class="text-2xl font-bold text-foreground leading-tight">TaskFy</h1>
             <p class="text-[14px] text-muted leading-tight">Gestão de tarefas</p>
