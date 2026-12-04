@@ -182,4 +182,20 @@ export declare const addMemberSchema: z.ZodObject<{
         teamId: z.ZodUUID;
     }, z.z.core.$strip>;
 }, z.z.core.$strip>;
+export declare const teamParamsSchema: z.ZodObject<{
+    params: z.ZodObject<{
+        teamId: z.ZodUUID;
+    }, z.z.core.$strip>;
+}, z.z.core.$strip>;
+export declare const removeMemberParamsSchema: z.ZodObject<{
+    params: z.ZodObject<{
+        teamId: z.ZodUUID;
+        userId: z.ZodUUID;
+    }, z.z.core.$strip>;
+}, z.z.core.$strip>;
+export declare const deleteTeamParamsSchema: z.ZodObject<{
+    params: z.ZodObject<{
+        teamId: z.ZodUUID;
+    }, z.z.core.$strip>;
+}, z.z.core.$strip>;
 //# sourceMappingURL=teams.schema.d.ts.map

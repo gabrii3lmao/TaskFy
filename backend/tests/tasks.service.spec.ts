@@ -26,15 +26,19 @@ vi.mock("../src/core/db", () => ({
 
 import { db } from "../src/core/db.js";
 
+const mockDb = db as any;
+
 describe("TasksService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockDb.where.mockReset();
+    mockDb.returning.mockReset();
   });
 
   describe("Conclusão de Tarefa", () => {
     it("deve lançar erro 403 se um não-encarregado tentar concluir a tarefa", async () => {
       // PREPARAÇÃO: O banco não encontra o vínculo na tabela task_assignees
-      (db.where as any).mockResolvedValueOnce([]);
+      (mockDb.where as any).mockResolvedValueOnce([]);
 
       // EXECUÇÃO & VALIDAÇÃO
       await expect(
@@ -50,7 +54,7 @@ describe("TasksService", () => {
 
   describe("Cronômetro de Tarefa (Time Tracking)", () => {
     it("deve lançar erro 403 se um não-encarregado tentar dar play na tarefa", async () => {
-      (db.where as any).mockResolvedValueOnce([]); // Não é encarregado
+      (mockDb.where as any).mockResolvedValueOnce([]); // Não é encarregado
 
       await expect(
         TasksService.startTaskTimer("task-1", "user-intruder"),
@@ -61,11 +65,11 @@ describe("TasksService", () => {
 
     it("deve lançar erro 400 se o usuário já tiver um cronômetro rodando nesta tarefa", async () => {
       // 1ª chamada do where: verifica se é encarregado (retorna sucesso)
-      (db.where as any).mockResolvedValueOnce([
+      (mockDb.where as any).mockResolvedValueOnce([
         { taskId: "task-1", userId: "user-1" },
       ]);
       // 2ª chamada do where: busca timer ativo (retorna um timer com endTime nulo)
-      (db.where as any).mockResolvedValueOnce([
+      (mockDb.where as any).mockResolvedValueOnce([
         { id: "timer-1", endTime: null },
       ]);
 
@@ -81,7 +85,7 @@ describe("TasksService", () => {
 
     it("deve lançar erro 400 ao tentar pausar um cronômetro que não está rodando", async () => {
       // Simula que não encontrou nenhum timer ativo
-      (db.where as any).mockResolvedValueOnce([]);
+      (mockDb.where as any).mockResolvedValueOnce([]);
 
       await expect(
         TasksService.stopTaskTimer("task-1", "user-1"),

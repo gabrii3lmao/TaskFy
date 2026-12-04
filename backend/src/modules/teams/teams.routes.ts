@@ -3,7 +3,12 @@ import { TeamsController } from "./teams.controller.js";
 import { requireAuth } from "../../middlewares/authMiddleware.js";
 import { validate } from "../../middlewares/validationMiddleware.js";
 import { z } from "zod";
-import { addMemberSchema } from "./teams.schema.js";
+import {
+  addMemberSchema,
+  deleteTeamParamsSchema,
+  removeMemberParamsSchema,
+  teamParamsSchema,
+} from "./teams.schema.js";
 
 const createTeamSchema = z.object({
   body: z.object({
@@ -21,11 +26,32 @@ teamsRouter.post(
   TeamsController.create,
 );
 
+teamsRouter.get(
+  "/:teamId",
+  requireAuth,
+  validate(teamParamsSchema),
+  TeamsController.getDetails,
+);
+
 teamsRouter.post(
   "/:teamId/members",
   requireAuth,
   validate(addMemberSchema),
   TeamsController.addMember,
+);
+
+teamsRouter.delete(
+  "/:teamId/members/:userId",
+  requireAuth,
+  validate(removeMemberParamsSchema),
+  TeamsController.removeMember,
+);
+
+teamsRouter.delete(
+  "/:teamId",
+  requireAuth,
+  validate(deleteTeamParamsSchema),
+  TeamsController.delete,
 );
 
 export { teamsRouter };

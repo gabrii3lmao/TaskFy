@@ -5,6 +5,7 @@ export const queryKeys = {
   },
   teams: {
     all: ['teams'] as const,
+    detail: (id: string) => ['team', id] as const,
   },
   tasks: {
     my: ['tasks', 'my'] as const,

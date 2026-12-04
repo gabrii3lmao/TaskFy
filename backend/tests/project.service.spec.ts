@@ -17,10 +17,14 @@ vi.mock("../src/core/db", () => ({
 
 import { db } from "../src/core/db.js"; // Importamos o mock para manipulá-lo
 
+const mockDb = db as any;
+
 describe("ProjectsService", () => {
   // Limpa os mocks antes de cada teste para não haver interferência
   beforeEach(() => {
     vi.clearAllMocks();
+    mockDb.where.mockReset();
+    mockDb.returning.mockReset();
   });
 
   const mockProjectData = {
@@ -33,7 +37,7 @@ describe("ProjectsService", () => {
 
   it("deve lançar um erro 400 se o supervisor NÃO for membro da equipe", async () => {
     // PREPARAÇÃO: Simulamos que o banco não encontrou nenhum vínculo na tabela team_members
-    (db.where as any).mockResolvedValueOnce([]); // Retorna array vazio
+    (mockDb.where as any).mockResolvedValueOnce([]); // Retorna array vazio
 
     // EXECUÇÃO & VALIDAÇÃO
     // Esperamos que a chamada assíncrona rejeite com um erro específico
@@ -52,11 +56,11 @@ describe("ProjectsService", () => {
 
   it("deve criar o projeto com sucesso se o supervisor FOR membro da equipe", async () => {
     // PREPARAÇÃO: Simulamos que o banco encontrou o membro na equipe
-    (db.where as any).mockResolvedValueOnce([{ role: "member" }]);
+    (mockDb.where as any).mockResolvedValueOnce([{ role: "member" }]);
 
     // Simulamos o retorno da inserção do projeto
     const insertedProject = { ...mockProjectData, id: "project-789" };
-    (db.returning as any).mockResolvedValueOnce([insertedProject]);
+    (mockDb.returning as any).mockResolvedValueOnce([insertedProject]);
 
     // EXECUÇÃO
     const result = await ProjectsService.createProject(mockProjectData);

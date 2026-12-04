@@ -28,6 +28,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/modules/teams/TeamsView.vue'),
       },
       {
+        path: 'teams/:teamId',
+        name: 'TeamDetails',
+        component: () => import('@/modules/teams/TeamDetailsView.vue'),
+      },
+      {
         path: 'notifications',
         name: 'Notifications',
         component: () => import('@/modules/notifications/NotificationsView.vue'),

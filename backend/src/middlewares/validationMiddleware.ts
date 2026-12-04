@@ -6,13 +6,19 @@ export const validate =
   (schema: ZodTypeAny) =>
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const parsed = await schema.parseAsync({
+      const parsed = (await schema.parseAsync({
         body: req.body,
         query: req.query,
         params: req.params,
-      });
+      })) as {
+        body?: unknown;
+        query?: unknown;
+        params?: unknown;
+      };
 
-      req.body = (parsed as any).body;
+      if (parsed.body !== undefined) req.body = parsed.body;
+      if (parsed.query !== undefined) req.query = parsed.query as never;
+      if (parsed.params !== undefined) req.params = parsed.params as never;
 
       return next();
     } catch (error) {

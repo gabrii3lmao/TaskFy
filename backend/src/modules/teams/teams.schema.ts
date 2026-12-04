@@ -45,3 +45,18 @@ export const addMemberSchema = z.object({
     teamId: z.uuid("ID de time inválido"),
   }),
 });
+
+export const teamParamsSchema = z.object({
+  params: z.object({
+    teamId: z.uuid("ID de time inválido"),
+  }),
+});
+
+export const removeMemberParamsSchema = z.object({
+  params: z.object({
+    teamId: z.uuid("ID de time inválido"),
+    userId: z.uuid("ID de usuário inválido"),
+  }),
+});
+
+export const deleteTeamParamsSchema = teamParamsSchema;

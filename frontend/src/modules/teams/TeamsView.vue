@@ -99,13 +99,13 @@ const formatDate = (dateString: string) => {
       >
         <div>
           <div class="flex items-start justify-between gap-2">
-            <h3 class="text-lg font-semibold text-foreground truncate" :title="team.name">
+            <h3 class="text-xl font-semibold text-foreground truncate" :title="team.name">
               {{ team.name }}
             </h3>
 
             <span
               :class="[
-                'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border shrink-0',
+                'text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border shrink-0',
                 getRoleBadgeClass(team.role),
               ]"
             >
@@ -113,26 +113,37 @@ const formatDate = (dateString: string) => {
             </span>
           </div>
 
-          <div class="mt-4 flex items-center gap-2 text-xs text-muted">
+          <div class="mt-4 flex items-center gap-2 text-sm text-muted">
             <i class="pi pi-calendar"></i>
             <span>Criada em {{ formatDate(team.createdAt) }}</span>
           </div>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-border flex items-center justify-between">
-          <button
-            class="text-xs text-primary font-semibold hover:underline flex items-center gap-1"
-            @click="$router.push({ name: 'Workload', query: { teamId: team.id } })"
-            title="Ver Carga de Trabalho desta equipe"
-          >
-            <i class="pi pi-chart-bar text-[10px]"></i>
-            <span>Carga de Trabalho</span>
-          </button>
+        <div class="mt-6 pt-4 border-t border-border flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <button
+              class="text-sm text-primary font-semibold hover:underline flex items-center gap-1 shrink-0"
+              @click="$router.push({ name: 'TeamDetails', params: { teamId: team.id } })"
+              title="Gerenciar membros desta equipe"
+            >
+              <i class="pi pi-cog text-[10px]"></i>
+              <span>Gerenciar</span>
+            </button>
+
+            <button
+              class="text-sm text-muted hover:text-primary font-semibold hover:underline flex items-center gap-1 shrink-0"
+              @click="$router.push({ name: 'Workload', query: { teamId: team.id } })"
+              title="Ver Carga de Trabalho desta equipe"
+            >
+              <i class="pi pi-chart-bar text-[10px]"></i>
+              <span>Carga de Trabalho</span>
+            </button>
+          </div>
 
           <button
             v-if="team.role === 'admin' || team.role === 'supervisor'"
             @click="activeAddMemberTeam = { id: team.id, name: team.name }"
-            class="px-2.5 py-1 bg-background hover:bg-primary/10 text-primary border border-border hover:border-primary/30 rounded text-xs font-medium transition-colors flex items-center gap-1.5"
+            class="px-2.5 py-1 bg-background hover:bg-primary/10 text-primary border border-border hover:border-primary/30 rounded text-sm font-medium transition-colors flex items-center gap-1.5"
           >
             <i class="pi pi-user-plus text-[10px]"></i>
             <span>Adicionar Membro</span>

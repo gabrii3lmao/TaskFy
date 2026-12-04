@@ -106,20 +106,20 @@ const handleDeleteProject = async (projectId: string, projectTitle: string) => {
         </div>
 
         <div>
-          <h3 class="text-lg font-semibold text-foreground max-w-[calc(100%-5rem)] truncate" :title="project.title">
+          <h3 class="text-xl font-semibold text-foreground max-w-[calc(100%-5rem)] truncate" :title="project.title">
             {{ project.title }}
           </h3>
 
-          <p class="text-sm text-muted mt-2 line-clamp-2" :title="project.description">
+          <p class="text-base text-muted mt-2 line-clamp-2" :title="project.description">
             {{ project.description || 'Sem descrição cadastrada.' }}
           </p>
 
-          <div class="mt-4 flex items-center gap-2 text-xs font-medium">
+          <div class="mt-4 flex items-center gap-2 text-sm font-medium">
             <i class="pi pi-calendar text-muted"></i>
             <span class="text-muted">Prazo: {{ formatDate(project.deadline) }}</span>
             <span
               :class="[
-                'ml-auto px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wide',
+                'ml-auto px-2 py-1 rounded-md text-xs font-bold uppercase tracking-wide',
                 project.deadlineStatus === 'Em dia'
                   ? 'bg-success/10 text-success'
                   : 'bg-danger/10 text-danger',
@@ -130,7 +130,7 @@ const handleDeleteProject = async (projectId: string, projectTitle: string) => {
           </div>
 
           <div class="mt-6 space-y-2">
-            <div class="flex justify-between text-xs font-semibold">
+            <div class="flex justify-between text-sm font-semibold">
               <span class="text-muted">Progresso</span>
               <span class="text-primary">{{ project.progress }}%</span>
             </div>
@@ -142,7 +142,7 @@ const handleDeleteProject = async (projectId: string, projectTitle: string) => {
               ></div>
             </div>
 
-            <div class="text-[11px] text-muted text-right">
+            <div class="text-xs text-muted text-right">
               {{ project.completedTasks }} de {{ project.totalTasks }} tarefas concluídas
             </div>
           </div>
@@ -150,7 +150,7 @@ const handleDeleteProject = async (projectId: string, projectTitle: string) => {
 
         <div class="mt-6 pt-4 border-t border-border flex items-center justify-between">
           <button
-            class="text-xs text-primary font-semibold hover:underline flex items-center gap-1"
+            class="text-sm text-primary font-semibold hover:underline flex items-center gap-1"
             @click="$router.push({ name: 'ProjectDetails', params: { id: project.id } })"
           >
             <span>Ver tarefas</span>
