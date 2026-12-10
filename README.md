@@ -1,59 +1,173 @@
 <h1 align="center">TaskFy</h1>
 
 <p align="center">
-  Plataforma full-stack para organização e acompanhamento do fluxo de trabalho da sua equipe.
+  Plataforma full-stack para organizar projetos, equipes e tarefas em um só lugar.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=for-the-badge" alt="Status: Em Desenvolvimento" />
-  <img src="https://img.shields.io/badge/node-%3E%3D22.12-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node >=22.12" />
-  <img src="https://img.shields.io/badge/typescript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=flat-square" alt="Status: Em Desenvolvimento" />
+  <img src="https://img.shields.io/badge/node-%3E%3D22.12-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node >=22.12" />
+  <img src="https://img.shields.io/badge/vue-3-4FC08D?style=flat-square&logo=vue.js&logoColor=white" alt="Vue 3" />
+  <img src="https://img.shields.io/badge/express-5-000000?style=flat-square&logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/postgresql-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
 </p>
 
-<br />
+## Sobre
+
+O **TaskFy** é uma aplicação web para gestão do fluxo de trabalho de equipes. Ela centraliza
+projetos, tarefas, prazos e pessoas, oferecendo uma visão clara do que está atrasado, do que
+vence hoje e de como a carga de trabalho está distribuída.
+
+O repositório é um monorepo com dois pacotes independentes: `backend/` (API REST) e
+`frontend/` (SPA).
 
 ## Funcionalidades
 
-|                                |                                                                               |
-| ------------------------------ | ----------------------------------------------------------------------------- |
-| **Autenticação JWT** &nbsp; 🔐 | Cadastro e login seguros com tokens JWT e senhas hasheadas (bcrypt).          |
-| **Dashboard** &nbsp; 📊        | Visão geral com tarefas atrasadas, com vencimento hoje, futuras e concluídas. |
-| **Projetos** &nbsp; 📁         | Criação, listagem e gerenciamento de projetos.                                |
-| **Equipes** &nbsp; 👥          | Criação de times e adição de membros.                                         |
-| **Tarefas** &nbsp; ✅          | CRUD completo, subtarefas, temporizador, notificação de atraso e conclusão.   |
-| **Workload** &nbsp; ⚖️         | Balanceamento de carga de trabalho entre membros da equipe.                   |
-| **Notificações** &nbsp; 🔔     | Sistema de notificações em tempo real com contagem de não lidas.              |
-| **Tema escuro** &nbsp; 🌙      | Suporte a dark mode com persistência de preferência.                          |
+- **Autenticação** — cadastro e login com senha hasheada (bcrypt), access token JWT de curta
+  duração e refresh token persistido no banco.
+- **Dashboard** — resumo de tarefas atrasadas, com vencimento hoje, futuras e concluídas.
+- **Projetos** — criação, listagem, detalhes e acompanhamento de progresso por projeto.
+- **Equipes** — criação de times, adição/remoção de membros e papéis (`admin`, `supervisor`,
+  `member`), com proteção do último administrador.
+- **Tarefas** — CRUD, subtarefas, múltiplos responsáveis, status, prazo e status de prazo
+  (`on_time`, `delayed`, `ahead`).
+- **Rastreamento de tempo** — temporizador por tarefa com registro de horas trabalhadas.
+- **Workload** — visualização da carga de trabalho por membro, considerando as horas
+  disponíveis de cada usuário.
+- **Notificações** — alertas de atribuição, atraso, prazo próximo e conclusão, com contagem de
+  não lidas e atualização automática.
+- **Interface** — tema claro/escuro com preferência persistida e layout responsivo.
 
-<br />
+## Tech stack
 
-## Stack
-
-<p align="center">
-  <img src="https://img.shields.io/badge/vue.js-3-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white" alt="Vue 3" />
-  <img src="https://img.shields.io/badge/vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
-  <img src="https://img.shields.io/badge/pinia-3-FFD859?style=for-the-badge&logo=pinia&logoColor=black" alt="Pinia 3" />
-  <img src="https://img.shields.io/badge/tailwind_css-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3" />
-  <img src="https://img.shields.io/badge/express-5-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express 5" />
-  <img src="https://img.shields.io/badge/postgresql-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/drizzle_orm-0.45-C5F74F?style=for-the-badge&logo=drizzle-orm&logoColor=white" alt="Drizzle ORM" />
-  <img src="https://img.shields.io/badge/zod-4-3E67B1?style=for-the-badge&logo=zod&logoColor=white" alt="Zod 4" />
-  <img src="https://img.shields.io/badge/vue_router-5-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white" alt="Vue Router 5" />
-  <img src="https://img.shields.io/badge/axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white" alt="Axios" />
-  <img src="https://img.shields.io/badge/vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
-</p>
-
-<br />
-
-## Problemas que o TaskFy resolve
-
-- **Centralização de informações** — Tarefas, prazos e equipes em um único lugar, eliminando planilhas e mensagens soltas.
-- **Visibilidade do progresso** — Dashboard que mostra o panorama geral: o que está atrasado, o que vence hoje e o que vem pela frente.
-- **Distribuição de carga** — Visão de workload para evitar sobrecarga de membros da equipe.
-- **Rastreamento de tempo** — Temporizador integrado por tarefa para registro de horas trabalhadas.
-- **Notificações proativas** — Alertas de atraso e atualizações mantêm todos alinhados.
-- **Subtarefas** — Detalhamento de tarefas complexas em passos menores e verificáveis.
-
-<br />
+| Camada    | Tecnologias                                                                              |
+| --------- | ---------------------------------------------------------------------------------------- |
+| Frontend  | Vue 3 (Composition API), Vite, TypeScript, Pinia, Vue Router, TanStack Query, Axios, Tailwind CSS |
+| Backend   | Node.js, Express 5, TypeScript, Zod, Drizzle ORM, PostgreSQL, JWT, bcrypt                 |
+| Qualidade | Vitest, ESLint, Oxlint, Prettier, vue-tsc                                                 |
 
 ## Arquitetura
+
+```
+Browser (Vue SPA)
+   │  Axios (JWT + refresh automático)
+   ▼
+Express 5  ── /api ──►  routes ─► controllers ─► services ─► Drizzle ORM ─► PostgreSQL
+```
+
+### Backend
+
+- **Organização por módulo** (`auth`, `dashboard`, `projects`, `tasks`, `teams`, `users`,
+  `notifications`). Cada módulo segue o padrão
+  `{module}.routes.ts → {module}.controller.ts → {module}.service.ts`, com schemas de
+  validação em `{module}.schema.ts`.
+- **Camadas bem separadas**: rotas montam endpoints e middlewares; controllers traduzem
+  HTTP; services concentram regra de negócio e acesso ao banco. Controllers retornam sempre
+  `{ status: "success", data }`.
+- **Validação com Zod** aplicada por um middleware `validate()`, garantindo entrada tipada
+  antes de chegar ao controller.
+- **Erros centralizados**: `HttpException`/`NotFoundException` são capturadas pelo
+  `errorMiddleware`, que responde no formato `{ status: "error", statusCode, message }`.
+- **Banco com Drizzle ORM**: schema tipado e dividido por módulo, reexportado em
+  `src/core/db.ts`. O modelo usa enums do PostgreSQL, chaves estrangeiras com `cascade`,
+  `restrict` ou `set null` conforme a relação e chave composta para associações N:N.
+- **Autenticação em duas camadas**: access token JWT (15 min) validado pelo middleware
+  `requireAuth`, que injeta `req.user.id`; refresh token opaco (7 dias) armazenado apenas como
+  hash no banco, permitindo revogação.
+- **Schema de dados** cobre usuários, equipes e membros, projetos, tarefas, subtarefas,
+  responsáveis, registros de tempo e notificações.
+
+### Frontend
+
+- **Vue 3 + Composition API** com organização por feature em `src/modules/`.
+- **Separação de responsabilidades**: componentes de tela em `modules/`, chamadas HTTP em
+  `services/`, estado e cache em `composables/` e `stores/`.
+- **TanStack Query para estado do servidor**: cache, invalidação, loading/erro e mutations.
+  As chaves de query ficam centralizadas em `src/query/queryKeys.ts`.
+- **Pinia apenas para estado global de cliente**: autenticação e tema. A sessão é persistida
+  em `localStorage` via `pinia-plugin-persistedstate`.
+- **Axios com interceptor de refresh**: ao receber `401`, renova o access token e reenfileira
+  as requisições concorrentes, evitando múltiplos refreshes simultâneos.
+- **Rotas protegidas** por guard no Vue Router (`requiresAuth` / `requiresGuest`) e code
+  splitting com imports dinâmicos.
+
+## Como rodar
+
+Pré-requisitos: **Node.js >= 22.12** e uma instância do **PostgreSQL**.
+
+### Backend
+
+```bash
+cd backend
+npm install
+```
+
+Crie o `backend/.env`:
+
+```env
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/taskfy
+JWT_SECRET=sua-chave-secreta
+PORT=3000
+FRONTEND_URL=http://localhost:5173
+```
+
+```bash
+npm run db:push   # sincroniza o schema com o banco
+npm run dev       # API em http://localhost:3000/api
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+```
+
+Crie o `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+```bash
+npm run dev       # app em http://localhost:5173
+```
+
+### Scripts úteis
+
+| Backend             | Frontend               |
+| ------------------- | ---------------------- |
+| `npm run dev`       | `npm run dev`          |
+| `npm run build`     | `npm run build`        |
+| `npm test`          | `npm run lint`         |
+| `npm run test:ui`   | `npm run type-check`   |
+| `npm run db:studio` | `npm run format`       |
+
+## Estrutura
+
+```text
+TaskFy/
+├── backend/
+│   ├── src/
+│   │   ├── core/          # conexão e schema do banco, erros
+│   │   ├── middlewares/   # auth, validação, tratamento de erros
+│   │   ├── modules/       # auth, dashboard, projects, tasks, teams, users, notifications
+│   │   ├── routes/        # router central
+│   │   └── index.ts
+│   └── tests/
+├── frontend/
+│   └── src/
+│       ├── composables/   # queries e mutations por domínio
+│       ├── modules/       # telas e componentes por feature
+│       ├── services/      # cliente Axios e serviços HTTP
+│       ├── stores/        # Pinia (auth, tema)
+│       ├── router/
+│       └── layout/
+└── features/              # documentação das features implementadas
+```
+
+## Documentação
+
+Cada feature implementada é registrada em `features/` com o nome
+`feat_<YYYYMMDD_HHMMSS>.md`, incluindo contexto, arquivos alterados, decisões e passos de
+verificação. Consulte esses documentos antes de alterar uma área já existente.
